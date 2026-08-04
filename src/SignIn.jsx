@@ -8,12 +8,14 @@ const SignIn = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate(); // Initialize useNavigate
+  const [showPassword, setShowpassword] = useState(false)
 
   const handleSignIn = (e) => {
     e.preventDefault();
 
     // Dummy sign-in logic (replace with your authentication logic)
     if (email === 'test@example.com' && password === 'password') {
+      alert("Login Successful!")
       navigate('/home'); // Navigate to dashboard
     } else {
       alert('Invalid credentials');
@@ -37,14 +39,17 @@ const SignIn = () => {
             required
           />
         </div>
-        <div>
+        <div className='relative'>
           <input
-            type="password"
+            type={`${showPassword ? "text" : "password"}`}
             value={password}
             placeholder='Enter Your Password'
             onChange={(e) => setPassword(e.target.value)}
             required
           />
+          <button type='button' className='absolute top-[25%] right-[5%] z-30' onClick={(e)=> { e.preventDefault(); setShowpassword(!showPassword)}}>
+            {showPassword ? <i className="bi bi-eye-fill"></i> : <i className="bi bi-eye-slash-fill"></i>}
+          </button>
         </div>
         <button type="submit" className='bg-red-600 text-center inline-block text-white capitalize py-[10px] px-[60px] ' style={{fontSize: "18px",marginTop: "30px",marginBottom: "20px", borderRadius: "5px"}}>Sign In</button>
         <p className='text-[18px]'>
